@@ -1,0 +1,12 @@
+{
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "description": "guide.complexhex.patterns.maths.0.category_description",
+  "display_mode": "index",
+  "icon": {
+    "id": "hexcasting:abacus"
+  },
+  "name": "complexhex.category.maths",
+  "sort_number": 0
+}

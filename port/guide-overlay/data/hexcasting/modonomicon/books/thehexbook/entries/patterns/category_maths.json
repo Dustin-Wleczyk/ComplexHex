@@ -1,0 +1,16 @@
+{
+  "category": "hexcasting:patterns",
+  "category_to_open": "hexcasting:patterns/maths",
+  "condition": {
+    "type": "modonomicon:none"
+  },
+  "icon": {
+    "id": "hexcasting:abacus"
+  },
+  "id": "hexcasting:patterns/category_maths",
+  "name": "complexhex.category.maths",
+  "sort_number": 0,
+  "type": "modonomicon:category_link",
+  "x": 0,
+  "y": 0
+}

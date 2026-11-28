@@ -1,0 +1,49 @@
+plugins { id 'hex.acceptance' }
+version = '0.1.6-beta.2+26.3.1'
+sourceSets { upstreamCommon; upstreamFabric; upstreamForge }
+
+def providerRepo = rootProject.file(providers.gradleProperty('hexLocalMaven').getOrElse('.local-maven'))
+def input = new groovy.json.JsonSlurper().parse(file('provider-lock.json')).first()
+def archive = new File(providerRepo, input.path)
+def digest = java.security.MessageDigest.getInstance('SHA-256').digest(archive.bytes).encodeHex().toString()
+if (digest != input.sha256) throw new GradleException('Unexpected ComplexHex MoreIotas input')
+repositories.maven {
+    url = providerRepo
+    metadataSources { artifact() }
+    content { includeGroup 'org.hexcasting.addons.fixture' }
+}
+dependencies {
+    compileOnly input.coordinate
+    acceptanceCompileOnly input.coordinate
+    compileOnly 'org.jblas:jblas:1.2.5'
+    compileOnly 'org.ejml:ejml-simple:0.45.1'
+}
+def provider = configurations.detachedConfiguration(dependencies.create(input.coordinate))
+tasks.named('stageAcceptance') {
+    from(provider) { rename { input.runtimeName } }
+}
+
+evaluationDependsOn('common')
+def commonSources = project('common').sourceSets.main
+sourceSets.main {
+    java.setSrcDirs(['neoforge/src/main/java'])
+    kotlin.setSrcDirs(['neoforge/src/main/java'])
+    resources.setSrcDirs(['common/src/main/resources', 'neoforge/src/main/resources'])
+}
+tasks.named('compileKotlin') {
+    compilerOptions.moduleName = 'complexhex-platform'
+    source(sourceSets.main.java)
+}
+dependencies {
+    compileOnly project('common')
+}
+neoForge.mods.named('complexhex') { sourceSet commonSources }
+tasks.named('jar', Jar) {
+    from commonSources.output.classesDirs
+    duplicatesStrategy = DuplicatesStrategy.FAIL
+}
+tasks.named('runAcceptanceServer') {
+    classpathProvider.setFrom(configurations.runtimeClasspath)
+}
+
+apply from: rootProject.file('gradle/guide-overlay.gradle')

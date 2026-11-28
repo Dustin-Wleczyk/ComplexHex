@@ -1,0 +1,98 @@
+{
+  "category": "hexcasting:patterns/maths",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:raw_iron"
+  },
+  "id": "hexcasting:patterns/maths/complexhex_horrors",
+  "name": "complexhex.entry.horrors",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:sinh",
+      "input": "guide.complexhex.patterns.maths.horrors.0.input",
+      "op_id": "complexhex:sinh",
+      "output": "guide.complexhex.patterns.maths.horrors.0.output",
+      "text": "guide.complexhex.patterns.maths.horrors.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:cosh",
+      "input": "guide.complexhex.patterns.maths.horrors.1.input",
+      "op_id": "complexhex:cosh",
+      "output": "guide.complexhex.patterns.maths.horrors.1.output",
+      "text": "guide.complexhex.patterns.maths.horrors.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:tanh",
+      "input": "guide.complexhex.patterns.maths.horrors.2.input",
+      "op_id": "complexhex:tanh",
+      "output": "guide.complexhex.patterns.maths.horrors.2.output",
+      "text": "guide.complexhex.patterns.maths.horrors.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:asinh",
+      "input": "guide.complexhex.patterns.maths.horrors.3.input",
+      "op_id": "complexhex:asinh",
+      "output": "guide.complexhex.patterns.maths.horrors.3.output",
+      "text": "guide.complexhex.patterns.maths.horrors.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:acosh",
+      "input": "guide.complexhex.patterns.maths.horrors.4.input",
+      "op_id": "complexhex:acosh",
+      "output": "guide.complexhex.patterns.maths.horrors.4.output",
+      "text": "guide.complexhex.patterns.maths.horrors.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:atanh",
+      "input": "guide.complexhex.patterns.maths.horrors.5.input",
+      "op_id": "complexhex:atanh",
+      "output": "guide.complexhex.patterns.maths.horrors.5.output",
+      "text": "guide.complexhex.patterns.maths.horrors.5.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 11,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

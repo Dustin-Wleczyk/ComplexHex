@@ -1,0 +1,267 @@
+{
+  "category": "hexcasting:patterns/maths",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:heart_of_the_sea"
+  },
+  "id": "hexcasting:patterns/maths/complexhex_quaternionics",
+  "name": "complexhex.entry.quaternionics",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qmake",
+      "input": "guide.complexhex.patterns.maths.quaternionics.0.input",
+      "op_id": "complexhex:qmake",
+      "output": "guide.complexhex.patterns.maths.quaternionics.0.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qunmake",
+      "input": "guide.complexhex.patterns.maths.quaternionics.1.input",
+      "op_id": "complexhex:qunmake",
+      "output": "guide.complexhex.patterns.maths.quaternionics.1.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:const/quaternion/1",
+      "input": "",
+      "op_id": "complexhex:const/quaternion/1",
+      "output": "guide.complexhex.patterns.maths.quaternionics.2.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:const/quaternion/i",
+      "input": "",
+      "op_id": "complexhex:const/quaternion/i",
+      "output": "guide.complexhex.patterns.maths.quaternionics.3.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:const/quaternion/j",
+      "input": "",
+      "op_id": "complexhex:const/quaternion/j",
+      "output": "guide.complexhex.patterns.maths.quaternionics.4.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:const/quaternion/k",
+      "input": "",
+      "op_id": "complexhex:const/quaternion/k",
+      "output": "guide.complexhex.patterns.maths.quaternionics.5.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.5.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:add",
+      "input": "guide.complexhex.patterns.maths.quaternionics.6.input",
+      "op_id": "hexcasting:add",
+      "output": "guide.complexhex.patterns.maths.quaternionics.6.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.6.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:sub",
+      "input": "guide.complexhex.patterns.maths.quaternionics.7.input",
+      "op_id": "hexcasting:sub",
+      "output": "guide.complexhex.patterns.maths.quaternionics.7.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.7.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:mul",
+      "input": "guide.complexhex.patterns.maths.quaternionics.8.input",
+      "op_id": "hexcasting:mul",
+      "output": "guide.complexhex.patterns.maths.quaternionics.8.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.8.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:div",
+      "input": "guide.complexhex.patterns.maths.quaternionics.9.input",
+      "op_id": "hexcasting:div",
+      "output": "guide.complexhex.patterns.maths.quaternionics.9.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.9.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "hexcasting:abs",
+      "input": "guide.complexhex.patterns.maths.quaternionics.10.input",
+      "op_id": "hexcasting:abs",
+      "output": "guide.complexhex.patterns.maths.quaternionics.10.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.10.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qw",
+      "input": "guide.complexhex.patterns.maths.quaternionics.11.input",
+      "op_id": "complexhex:qw",
+      "output": "guide.complexhex.patterns.maths.quaternionics.11.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.11.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qx",
+      "input": "guide.complexhex.patterns.maths.quaternionics.12.input",
+      "op_id": "complexhex:qx",
+      "output": "guide.complexhex.patterns.maths.quaternionics.12.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.12.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qy",
+      "input": "guide.complexhex.patterns.maths.quaternionics.13.input",
+      "op_id": "complexhex:qy",
+      "output": "guide.complexhex.patterns.maths.quaternionics.13.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.13.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qz",
+      "input": "guide.complexhex.patterns.maths.quaternionics.14.input",
+      "op_id": "complexhex:qz",
+      "output": "guide.complexhex.patterns.maths.quaternionics.14.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.14.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:qinvert",
+      "input": "guide.complexhex.patterns.maths.quaternionics.15.input",
+      "op_id": "complexhex:qinvert",
+      "output": "guide.complexhex.patterns.maths.quaternionics.15.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.15.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:quattomat",
+      "input": "guide.complexhex.patterns.maths.quaternionics.16.input",
+      "op_id": "complexhex:quattomat",
+      "output": "guide.complexhex.patterns.maths.quaternionics.16.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.16.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:mattoquat",
+      "input": "guide.complexhex.patterns.maths.quaternionics.17.input",
+      "op_id": "complexhex:mattoquat",
+      "output": "guide.complexhex.patterns.maths.quaternionics.17.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.17.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:axisangle",
+      "input": "guide.complexhex.patterns.maths.quaternionics.18.input",
+      "op_id": "complexhex:axisangle",
+      "output": "guide.complexhex.patterns.maths.quaternionics.18.output",
+      "text": "guide.complexhex.patterns.maths.quaternionics.18.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 10,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

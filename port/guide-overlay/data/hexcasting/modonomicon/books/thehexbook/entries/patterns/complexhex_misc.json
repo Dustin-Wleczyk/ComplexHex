@@ -1,0 +1,33 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:raw_iron"
+  },
+  "id": "hexcasting:patterns/complexhex_misc",
+  "name": "complexhex.entry.misc",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:ascii",
+      "input": "guide.complexhex.patterns.misc.0.input",
+      "op_id": "complexhex:ascii",
+      "output": "guide.complexhex.patterns.misc.0.output",
+      "text": "guide.complexhex.patterns.misc.0.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 11,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

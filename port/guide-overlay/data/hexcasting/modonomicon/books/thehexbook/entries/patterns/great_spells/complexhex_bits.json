@@ -1,0 +1,211 @@
+{
+  "category": "hexcasting:patterns/great_spells",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:oak_sign"
+  },
+  "id": "hexcasting:patterns/great_spells/complexhex_bits",
+  "name": "complexhex.entry.bits",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.complexhex.patterns.great_spells.bits.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:summonblockdisplay",
+      "input": "guide.complexhex.patterns.great_spells.bits.1.input",
+      "op_id": "complexhex:summonblockdisplay",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.1.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:summonitemdisplay",
+      "input": "guide.complexhex.patterns.great_spells.bits.2.input",
+      "op_id": "complexhex:summonitemdisplay",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:summontextdisplay",
+      "input": "guide.complexhex.patterns.great_spells.bits.3.input",
+      "op_id": "complexhex:summontextdisplay",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:get_entity/bit",
+      "input": "guide.complexhex.patterns.great_spells.bits.4.input",
+      "op_id": "complexhex:get_entity/bit",
+      "output": "guide.complexhex.patterns.great_spells.bits.4.output",
+      "text": "guide.complexhex.patterns.great_spells.bits.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:zone_entity/bit",
+      "input": "guide.complexhex.patterns.great_spells.bits.5.input",
+      "op_id": "complexhex:zone_entity/bit",
+      "output": "guide.complexhex.patterns.great_spells.bits.5.output",
+      "text": "guide.complexhex.patterns.great_spells.bits.5.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:zone_entity/not_bit",
+      "input": "guide.complexhex.patterns.great_spells.bits.6.input",
+      "op_id": "complexhex:zone_entity/not_bit",
+      "output": "guide.complexhex.patterns.great_spells.bits.6.output",
+      "text": "guide.complexhex.patterns.great_spells.bits.6.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:update_bit",
+      "input": "guide.complexhex.patterns.great_spells.bits.7.input",
+      "op_id": "complexhex:update_bit",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.7.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:translatebit",
+      "input": "guide.complexhex.patterns.great_spells.bits.8.input",
+      "op_id": "complexhex:translatebit",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.8.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:rotatebit",
+      "input": "guide.complexhex.patterns.great_spells.bits.9.input",
+      "op_id": "complexhex:rotatebit",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.9.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:scalebit",
+      "input": "guide.complexhex.patterns.great_spells.bits.10.input",
+      "op_id": "complexhex:scalebit",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.10.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:killbit",
+      "input": "guide.complexhex.patterns.great_spells.bits.11.input",
+      "op_id": "complexhex:killbit",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.11.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:get_bit_4x4",
+      "input": "guide.complexhex.patterns.great_spells.bits.12.input",
+      "op_id": "complexhex:get_bit_4x4",
+      "output": "guide.complexhex.patterns.great_spells.bits.12.output",
+      "text": "guide.complexhex.patterns.great_spells.bits.12.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:set_bit_4x4",
+      "input": "guide.complexhex.patterns.great_spells.bits.13.input",
+      "op_id": "complexhex:set_bit_4x4",
+      "output": "",
+      "text": "guide.complexhex.patterns.great_spells.bits.13.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_14",
+      "text": "guide.complexhex.patterns.great_spells.bits.14.text",
+      "title": "",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 11,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

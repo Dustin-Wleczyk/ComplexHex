@@ -1,0 +1,15 @@
+{
+  "upstream": "https://github.com/kineticneticat/ComplexHex.git",
+  "pinned_revision": "d0429bdebf2ede42868d4b64ec610a9127438a6d",
+  "original_notice_files": {},
+  "target": {
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.98",
+    "java": 25
+  },
+  "reference_rc3_jar": "complexhex-0.1.6-beta.2+26.3.1.dev.sha256-a915597ce77e.jar",
+  "reference_rc3_sha256": "a915597ce77ea1aa999df92e70cfbd6390e52f2900885151cbc0107c6cf55fb3",
+  "upstream_author_attribution": "Unverified. Upstream credits kineticcat.",
+  "locked_input_manifest": "dependency-lock.json",
+  "additional_packaged_notices": []
+}

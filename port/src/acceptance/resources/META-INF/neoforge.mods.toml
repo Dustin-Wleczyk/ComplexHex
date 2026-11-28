@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[4,)"
+license="MIT"
+[[mods]]
+modId="complexhex_acceptance"
+version="1"
+displayName="Disposable Complex Hex Acceptance Fixture"
+[[dependencies.complexhex_acceptance]]
+modId="complexhex"
+type="required"
+versionRange="[0.1.6-beta.2,)"
+ordering="AFTER"
+side="BOTH"

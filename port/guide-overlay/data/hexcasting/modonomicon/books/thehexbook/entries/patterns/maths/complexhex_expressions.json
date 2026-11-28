@@ -1,0 +1,146 @@
+{
+  "category": "hexcasting:patterns/maths",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:ender_eye"
+  },
+  "id": "hexcasting:patterns/maths/complexhex_expressions",
+  "name": "complexhex.entry.expressions",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:new_symbol",
+      "input": "guide.complexhex.patterns.maths.expressions.0.input",
+      "op_id": "complexhex:new_symbol",
+      "output": "guide.complexhex.patterns.maths.expressions.0.output",
+      "text": "guide.complexhex.patterns.maths.expressions.0.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "text": "guide.complexhex.patterns.maths.expressions.1.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:substitute",
+      "input": "guide.complexhex.patterns.maths.expressions.2.input",
+      "op_id": "complexhex:substitute",
+      "output": "guide.complexhex.patterns.maths.expressions.2.output",
+      "text": "guide.complexhex.patterns.maths.expressions.2.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:equals",
+      "input": "guide.complexhex.patterns.maths.expressions.3.input",
+      "op_id": "complexhex:equals",
+      "output": "guide.complexhex.patterns.maths.expressions.3.output",
+      "text": "guide.complexhex.patterns.maths.expressions.3.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:piecewise",
+      "input": "guide.complexhex.patterns.maths.expressions.4.input",
+      "op_id": "complexhex:piecewise",
+      "output": "guide.complexhex.patterns.maths.expressions.4.output",
+      "text": "guide.complexhex.patterns.maths.expressions.4.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:derivative",
+      "input": "guide.complexhex.patterns.maths.expressions.5.input",
+      "op_id": "complexhex:derivative",
+      "output": "guide.complexhex.patterns.maths.expressions.5.output",
+      "text": "guide.complexhex.patterns.maths.expressions.5.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:matrix",
+      "input": "guide.complexhex.patterns.maths.expressions.6.input",
+      "op_id": "complexhex:matrix",
+      "output": "guide.complexhex.patterns.maths.expressions.6.output",
+      "text": "guide.complexhex.patterns.maths.expressions.6.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:summon/line",
+      "input": "guide.complexhex.patterns.maths.expressions.7.input",
+      "op_id": "complexhex:summon/line",
+      "output": "guide.complexhex.patterns.maths.expressions.7.output",
+      "text": "guide.complexhex.patterns.maths.expressions.7.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:summon/surface",
+      "input": "guide.complexhex.patterns.maths.expressions.8.input",
+      "op_id": "complexhex:summon/surface",
+      "output": "guide.complexhex.patterns.maths.expressions.8.output",
+      "text": "guide.complexhex.patterns.maths.expressions.8.text",
+      "type": "hexcasting:pattern"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_9",
+      "text": "guide.complexhex.patterns.maths.expressions.9.text",
+      "title": "",
+      "type": "modonomicon:text"
+    }
+  ],
+  "sort_number": 5,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

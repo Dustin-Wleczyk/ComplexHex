@@ -1,0 +1,87 @@
+{
+  "category": "hexcasting:greatwork",
+  "condition": {
+    "advancement": "hexcasting:enlightenment",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "complexhex:hexbox"
+  },
+  "id": "hexcasting:greatwork/complexhex_patterns/greatwork/hexbox",
+  "name": "complexhex.entry.hexbox",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_0",
+      "text": "guide.complexhex.patterns.greatwork.hexbox.0.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_1",
+      "recipe": "complexhex:hexbox",
+      "text": "guide.complexhex.patterns.greatwork.hexbox.1.text",
+      "type": "hexcasting:brainsweep"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_2",
+      "text": "guide.complexhex.patterns.greatwork.hexbox.2.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_3",
+      "recipe_id_1": "complexhex:inert_record",
+      "text": "guide.complexhex.patterns.greatwork.hexbox.3.text",
+      "title1": "",
+      "type": "modonomicon:crafting_recipe"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_4",
+      "text": "guide.complexhex.patterns.greatwork.hexbox.4.text",
+      "title": "",
+      "type": "modonomicon:text"
+    },
+    {
+      "condition": {
+        "advancement": "hexcasting:enlightenment",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "page_5",
+      "recipe": "complexhex:quenched_record",
+      "text": "guide.complexhex.patterns.greatwork.hexbox.5.text",
+      "type": "hexcasting:brainsweep"
+    }
+  ],
+  "sort_number": 2,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}

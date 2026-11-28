@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "Q": "hexcasting:quenched_allay_shard",
+    "A": "minecraft:amethyst_shard",
+    "D": "#c:music_discs"
+  },
+  "pattern": [
+    "AQA",
+    "QDQ",
+    "AQA"
+  ],
+  "result": {
+    "id": "complexhex:inert_record"
+  }
+}

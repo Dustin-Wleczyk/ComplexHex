@@ -1,0 +1,33 @@
+{
+  "category": "hexcasting:patterns",
+  "condition": {
+    "advancement": "hexcasting:root",
+    "flag": "",
+    "type": "hexcasting:guide_visibility"
+  },
+  "hide_while_locked": false,
+  "icon": {
+    "id": "minecraft:glass_bottle"
+  },
+  "id": "hexcasting:patterns/complexhex_bubble",
+  "name": "complexhex.entry.bubble",
+  "pages": [
+    {
+      "condition": {
+        "advancement": "hexcasting:root",
+        "flag": "",
+        "type": "hexcasting:guide_visibility"
+      },
+      "id": "complexhex:bubble",
+      "input": "guide.complexhex.patterns.bubble.0.input",
+      "op_id": "complexhex:bubble",
+      "output": "guide.complexhex.patterns.bubble.0.output",
+      "text": "guide.complexhex.patterns.bubble.0.text",
+      "type": "hexcasting:pattern"
+    }
+  ],
+  "sort_number": 13,
+  "type": "modonomicon:content",
+  "x": 0,
+  "y": 0
+}
