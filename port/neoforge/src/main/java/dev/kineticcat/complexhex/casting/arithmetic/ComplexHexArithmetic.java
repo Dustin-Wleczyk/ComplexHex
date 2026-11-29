@@ -17,7 +17,7 @@ public class ComplexHexArithmetic {
     public static HexPattern COSH = HexPattern.fromAngleString("eqqqqqadw", HexDir.EAST);
     public static HexPattern TANH = HexPattern.fromAngleString("ewqqqqqadqe", HexDir.SOUTH_EAST);
     public static HexPattern ASINH = HexPattern.fromAngleString("wddeeeeeq", HexDir.SOUTH_EAST);
-    public static HexPattern ACOSH = HexPattern.fromAngleString("wadeeeeeq", HexDir.NORTH_EAST);
+    public static HexPattern ACOSH = HexPattern.fromAngleString("wadeeeeeqw", HexDir.NORTH_EAST);
     public static HexPattern ATANH = HexPattern.fromAngleString("qeadeeeeewq", HexDir.EAST);
     private static final Map<Identifier, Arithmetic> ARITHMETICS = new LinkedHashMap<>();
 

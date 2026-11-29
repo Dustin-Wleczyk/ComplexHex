@@ -11,7 +11,7 @@ description='''Complex and quaternion arithmetic, symbolic expressions, displays
 [[dependencies.complexhex]]
 modId="neoforge"
 type="required"
-versionRange="[26.3.0.98]"
+versionRange="[26.3.0.98,26.3.0.102]"
 ordering="NONE"
 side="BOTH"
 [[dependencies.complexhex]]
