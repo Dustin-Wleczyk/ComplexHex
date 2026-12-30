@@ -1,108 +1,110 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
 import at.petrak.hexcasting.api.casting.eval.CastResult;
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.eval.ResolvedPatternType;
-import at.petrak.hexcasting.api.casting.eval.vm.CastingImage;
 import at.petrak.hexcasting.api.casting.eval.vm.CastingVM;
 import at.petrak.hexcasting.api.casting.eval.vm.SpellContinuation;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
-import at.petrak.hexcasting.api.utils.HexUtils;
-import at.petrak.hexcasting.common.lib.hex.HexEvalSounds;
+import at.petrak.hexcasting.api.casting.CastingRegistries;
+import com.mojang.serialization.MapCodec;
 import net.minecraft.ChatFormatting;
-import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.Tag;
+import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.server.level.ServerLevel;
-import org.jetbrains.annotations.NotNull;
 
-import java.util.ArrayList;
 import java.util.List;
+import java.util.function.UnaryOperator;
 
 public class BubbleIota extends Iota {
+    private final Iota contained;
 
     public BubbleIota(Iota iota) {
-        super(ComplexHexIotaTypes.BUBBLE, iota);
+        super(() -> TYPE);
+        this.contained = iota;
     }
+
     @SuppressWarnings("unchecked")
     public <T extends Iota> T getContainedIota() {
-        return (T) this.payload;
+        return (T) contained;
     }
+
     @Override
-    public boolean isTruthy() {
+    public boolean isTruthy(CastingEnvironment env) {
         return true;
     }
 
     @Override
     protected boolean toleratesOther(Iota that) {
-        return typesMatch(this, that)
-                && that instanceof BubbleIota iota
-                && tolerates(this.getContainedIota(), iota.getContainedIota());
+        return that instanceof BubbleIota other && tolerates(contained, other.contained);
     }
 
-    public static boolean tolerates(Iota A, Iota B) {
-        return Iota.typesMatch(A, B) && Iota.tolerates(A, B);
-    }
-
-    @Override
-    public Tag serialize() {
-        CompoundTag tag = new CompoundTag();
-        tag.put("content", IotaType.serialize(this.getContainedIota()));
-        return tag;
+    public static boolean tolerates(Iota first, Iota second) {
+        return Iota.typesMatch(first, second) && Iota.tolerates(first, second);
     }
 
     @Override
-    public boolean executable() { return true; }
-    @Override
-    public Iterable<Iota> subIotas() { return List.of(this.getContainedIota()); }
-
-    // what the fuck lmao
-    @Override
-    public @NotNull CastResult execute(CastingVM vm, ServerLevel world, SpellContinuation continuation) {
-
-        Iota push = this.getContainedIota();
-        List<Iota> stack = new ArrayList<>(vm.getImage().getStack());
-        stack.add(push);
-
-        CastingImage image2 = vm.getImage().copy(
-                stack,
-                vm.getImage().getParenCount(),
-                vm.getImage().getParenthesized(),
-                vm.getImage().getEscapeNext(),
-                vm.getImage().getOpsConsumed() + 1,
-                vm.getImage().getUserData()
-        );
-
-        return new CastResult(
-                this,
-                continuation,
-                image2,
-                List.of(),
-                ResolvedPatternType.EVALUATED,
-                HexEvalSounds.MUTE
-        );
-
+    public int hashCode() {
+        return 0;
     }
 
-    public static IotaType<BubbleIota> TYPE = new IotaType<BubbleIota>() {
+    @Override
+    public boolean executable() {
+        return true;
+    }
+
+    @Override
+    public Iterable<Iota> subIotas() {
+        return List.of(contained);
+    }
+
+    @Override
+    public int size() {
+        return 1 + contained.size();
+    }
+
+    @Override
+    public int depth() {
+        return 1 + contained.depth();
+    }
+
+    @Override
+    protected Iota visitChildren(UnaryOperator<Iota> visitor) {
+        var updated = contained.visit(visitor);
+        return updated == contained ? this : new BubbleIota(updated);
+    }
+
+    @Override
+    public CastResult execute(CastingVM vm, ServerLevel world, SpellContinuation continuation) {
+        var image = vm.getImage();
+        var updated = image.copy(image.getStack().appended(contained), image.getParenCount(), image.getParenthesized(),
+                image.getEscapeNext(), image.getSimulateNext(), image.getOpsConsumed() + 1, image.getComponents());
+        return new CastResult(this, continuation, updated, List.of(), ResolvedPatternType.EVALUATED, CastingRegistries.active().sound("mute"));
+    }
+
+    @Override
+    public Component display() {
+        return Component.translatable("complexhex.tooltip.bubble_contents", contained.display()).withStyle(ChatFormatting.AQUA);
+    }
+
+    public static final IotaType<BubbleIota> TYPE = new IotaType<>() {
+        private final MapCodec<BubbleIota> data = TYPED_CODEC.xmap(BubbleIota::new, iota -> iota.contained).fieldOf("content");
+
         @Override
-        public BubbleIota deserialize(Tag tag, ServerLevel world) throws IllegalArgumentException {
-            CompoundTag ctag = HexUtils.downcast(tag, CompoundTag.TYPE);
-            CompoundTag content = HexUtils.downcast(ctag.get("content"), CompoundTag.TYPE);
-            return new BubbleIota(IotaType.deserialize(content, world));
+        public MapCodec<BubbleIota> codec() {
+            return data;
         }
 
         @Override
-        public Component display(Tag tag) {
-            CompoundTag ctag = HexUtils.downcast(tag, CompoundTag.TYPE);
-            Component iotaDisplay = IotaType.getDisplay(HexUtils.downcast(ctag.get("content"), CompoundTag.TYPE));
-            return Component.translatable("complexhex.tooltip.bubble_contents", iotaDisplay).withStyle(ChatFormatting.AQUA);
+        public StreamCodec<RegistryFriendlyByteBuf, BubbleIota> streamCodec() {
+            return TYPED_STREAM_CODEC.map(BubbleIota::new, iota -> iota.contained);
         }
 
         @Override
         public int color() {
-            return 0xff_55ffff;
+            return 0xff55ffff;
         }
     };
-    private static final ChatFormatting ComplexNumberColour = ChatFormatting.DARK_RED;
 }

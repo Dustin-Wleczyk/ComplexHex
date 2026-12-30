@@ -1,6 +1,7 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.utils.HexUtils;
@@ -9,18 +10,21 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import static dev.kineticcat.complexhex.api.FunniesKt.*;
 
 public class QuaternionIota extends Iota {
+    private final Quaternion value;
     public QuaternionIota(Quaternion A) {
-        super(ComplexHexIotaTypes.QUATERNION, A);
+        super(() -> TYPE);
+        this.value = A;
     }
-    public Quaternion getQuaternion() {return ((Quaternion) this.payload).fixNaN(); }
-    @Override
+    public Quaternion getQuaternion() {return (value).fixNaN(); }
     public boolean isTruthy() {
         Quaternion Q = this.getQuaternion();
         return !( Q.w==0 && Q.x==0 && Q.y==0 && Q.z==0);
@@ -40,7 +44,6 @@ public class QuaternionIota extends Iota {
                 && DoubleIota.tolerates(QA.z, QB.z);
     }
 
-    @Override
     public @NotNull Tag serialize() {
         CompoundTag ctag = new CompoundTag();
         ctag.putDouble("w", this.getQuaternion().w);
@@ -50,31 +53,48 @@ public class QuaternionIota extends Iota {
         return ctag;
     }
 
-    public static IotaType<QuaternionIota> TYPE = new IotaType<QuaternionIota>() {
-        @Nullable
+    @Override
+    public boolean isTruthy(CastingEnvironment env) {
+        return isTruthy();
+    }
+
+    @Override
+    public int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public Component display() {
+        return display(getQuaternion());
+    }
+
+    public static final IotaType<QuaternionIota> TYPE = new IotaType<>() {
+        private final MapCodec<QuaternionIota> data = CompoundTag.CODEC
+                .xmap(QuaternionIota::deserialize, iota -> (CompoundTag) iota.serialize()).fieldOf("value");
+
         @Override
-        public QuaternionIota deserialize(Tag tag, ServerLevel world) throws IllegalArgumentException {
-            return QuaternionIota.deserialize(tag);
+        public MapCodec<QuaternionIota> codec() {
+            return data;
         }
 
         @Override
-        public Component display(Tag tag) {
-            return QuaternionIota.display(QuaternionIota.deserialize(tag).getQuaternion());
+        public StreamCodec<RegistryFriendlyByteBuf, QuaternionIota> streamCodec() {
+            return ByteBufCodecs.fromCodecWithRegistries(data.codec());
         }
 
         @Override
         public int color() {
-            return ChatFormatting.DARK_BLUE.getColor();
+            return 0xff0000aa;
         }
     };
 
     public static QuaternionIota deserialize(Tag tag) {
         CompoundTag ctag = HexUtils.downcast(tag, CompoundTag.TYPE);
         return new Quaternion(
-                ctag.getDouble("w"),
-                ctag.getDouble("x"),
-                ctag.getDouble("y"),
-                ctag.getDouble("z")
+                ctag.getDouble("w").orElseThrow(),
+                ctag.getDouble("x").orElseThrow(),
+                ctag.getDouble("y").orElseThrow(),
+                ctag.getDouble("z").orElseThrow()
         ).asIota();
     }
     public static ChatFormatting QuaternionColour = ChatFormatting.DARK_BLUE;

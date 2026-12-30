@@ -1,6 +1,7 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
 import at.petrak.hexcasting.api.casting.iota.DoubleIota;
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.utils.HexUtils;
@@ -9,18 +10,22 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.NotNull;
 
 public class ComplexNumberIota extends Iota {
+    private final ComplexNumber value;
 
     public ComplexNumberIota(ComplexNumber comp) {
-        super(ComplexHexIotaTypes.COMPLEXNUMBER, comp);
+        super(() -> TYPE);
+        this.value = comp;
     }
     public ComplexNumber getComplex() {
-        return ComplexNumber.fixNaN((ComplexNumber) this.payload);
+        return ComplexNumber.fixNaN(value);
     }
-    @Override
     public boolean isTruthy() {
         return !( this.getComplex().real == 0 && this.getComplex().imag == 0 );
     }
@@ -36,35 +41,52 @@ public class ComplexNumberIota extends Iota {
         return DoubleIota.tolerates(cnA.real, cnB.real) && DoubleIota.tolerates(cnA.imag,cnB.imag);
     }
 
-    @Override
     public @NotNull Tag serialize() {
         CompoundTag tag = new CompoundTag();
         tag.putDouble("real", this.getComplex().real);
         tag.putDouble("imag", this.getComplex().imag);
         return tag;
     }
-    public static IotaType<ComplexNumberIota> TYPE = new IotaType<ComplexNumberIota>() {
+    @Override
+    public boolean isTruthy(CastingEnvironment env) {
+        return isTruthy();
+    }
+
+    @Override
+    public int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public Component display() {
+        return display(getComplex());
+    }
+
+    public static final IotaType<ComplexNumberIota> TYPE = new IotaType<>() {
+        private final MapCodec<ComplexNumberIota> data = CompoundTag.CODEC
+                .xmap(ComplexNumberIota::deserialize, iota -> (CompoundTag) iota.serialize()).fieldOf("value");
+
         @Override
-        public ComplexNumberIota deserialize(Tag tag, ServerLevel world) throws IllegalArgumentException {
-            return ComplexNumberIota.deserialize(tag);
+        public MapCodec<ComplexNumberIota> codec() {
+            return data;
         }
 
         @Override
-        public Component display(Tag tag) {
-            return ComplexNumberIota.display(ComplexNumberIota.deserialize(tag).getComplex());
+        public StreamCodec<RegistryFriendlyByteBuf, ComplexNumberIota> streamCodec() {
+            return ByteBufCodecs.fromCodecWithRegistries(data.codec());
         }
 
         @Override
         public int color() {
-            return 0xff_fc0522;
+            return 0xfffc0522;
         }
     };
 
     public static ComplexNumberIota deserialize(Tag tag) {
         CompoundTag ctag = HexUtils.downcast(tag, CompoundTag.TYPE);
         return new ComplexNumber(
-                        ctag.getDouble("real"),
-                        ctag.getDouble("imag")
+                        ctag.getDouble("real").orElseThrow(),
+                        ctag.getDouble("imag").orElseThrow()
                 ).asIota();
     }
     private static final ChatFormatting ComplexNumberColour = ChatFormatting.DARK_RED;

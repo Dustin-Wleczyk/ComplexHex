@@ -1,5 +1,6 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import at.petrak.hexcasting.api.utils.HexUtils;
@@ -7,20 +8,24 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.LongTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 import java.util.Objects;
 
 public class LongIota extends Iota {
+    private final Long value;
     public LongIota(Long num) {
-        super(TYPE, num);
+        super(() -> TYPE);
+        this.value = num;
     }
 
-    public Long getLong() {return (Long) payload;}
+    public Long getLong() {return value;}
 
-    @Override
     public boolean isTruthy() {
         return getLong() != 0L;
     }
@@ -32,32 +37,47 @@ public class LongIota extends Iota {
                 && Objects.equals(getLong(), iota.getLong());
     }
 
-    @Override
     public @NotNull Tag serialize() {
         return LongTag.valueOf(getLong());
     }
 
-    public static IotaType<LongIota> TYPE = new IotaType<LongIota>() {
-        @Nullable
+    @Override
+    public boolean isTruthy(CastingEnvironment env) {
+        return isTruthy();
+    }
+
+    @Override
+    public int hashCode() {
+        return getLong().hashCode();
+    }
+
+    @Override
+    public Component display() {
+        return display(getLong());
+    }
+
+    public static final IotaType<LongIota> TYPE = new IotaType<>() {
+        private final MapCodec<LongIota> data = Codec.LONG
+                .xmap(LongIota::new, LongIota::getLong).fieldOf("value");
+
         @Override
-        public LongIota deserialize(Tag tag, ServerLevel world) throws IllegalArgumentException {
-            return deserialise(tag);
+        public MapCodec<LongIota> codec() {
+            return data;
         }
 
         @Override
-        public Component display(Tag tag) {
-            return LongIota.display(deserialise(tag).getLong());
+        public StreamCodec<RegistryFriendlyByteBuf, LongIota> streamCodec() {
+            return ByteBufCodecs.fromCodecWithRegistries(data.codec());
         }
 
         @Override
-        @SuppressWarnings("ConstantConditions")
         public int color() {
-            return ChatFormatting.DARK_GREEN.getColor();
+            return 0xff00aa00;
         }
     };
     public static LongIota deserialise(Tag tag) {
         LongTag ltag = HexUtils.downcast(tag, LongTag.TYPE);
-        return new LongIota(ltag.getAsLong());
+        return new LongIota(ltag.value());
     }
     public static Component display(Long l) {
         return Component.literal(String.format("%s", l)).withStyle(ChatFormatting.DARK_GREEN);

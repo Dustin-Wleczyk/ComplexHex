@@ -1,6 +1,7 @@
 package dev.kineticcat.complexhex.api.casting.iota;
 
 
+import at.petrak.hexcasting.api.casting.eval.CastingEnvironment;
 import at.petrak.hexcasting.api.casting.iota.Iota;
 import at.petrak.hexcasting.api.casting.iota.IotaType;
 import dev.kineticcat.complexhex.util.ExprDeSer;
@@ -9,18 +10,21 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.level.ServerLevel;
+import com.mojang.serialization.MapCodec;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.network.codec.StreamCodec;
 import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
 
 public class ExprIota extends Iota {
+    private final Expr value;
     public ExprIota(@NotNull Expr expr) {
-        super(TYPE, expr);
+        super(() -> TYPE);
+        this.value = expr;
     }
 
-    public Expr expr() {return (Expr) payload;}
+    public Expr expr() {return value;}
 
-    @Override
     public boolean isTruthy() {
         return true;
     }
@@ -28,27 +32,43 @@ public class ExprIota extends Iota {
     @Override
     protected boolean toleratesOther(Iota that) {return that instanceof ExprIota && ((ExprIota) that).expr().equals(expr());}
 
-    @Override
     public @NotNull Tag serialize() {
         return ExprDeSer.serialise(expr());
     }
     public static Expr deserialise(Tag tag) {return ExprDeSer.deserialise((CompoundTag) tag);}
 
-    public static IotaType<ExprIota> TYPE = new IotaType<ExprIota>() {
-        @Nullable
+    @Override
+    public boolean isTruthy(CastingEnvironment env) {
+        return isTruthy();
+    }
+
+    @Override
+    public int hashCode() {
+        return 0;
+    }
+
+    @Override
+    public Component display() {
+        return Component.literal(expr().toString()).withStyle(ChatFormatting.GREEN);
+    }
+
+    public static final IotaType<ExprIota> TYPE = new IotaType<>() {
+        private final MapCodec<ExprIota> data = CompoundTag.CODEC
+                .xmap(tag -> new ExprIota(deserialise(tag).simp()), iota -> (CompoundTag) iota.serialize()).fieldOf("value");
+
         @Override
-        public ExprIota deserialize(Tag tag, ServerLevel world) throws IllegalArgumentException {
-            return new ExprIota(deserialise(tag).simp());
+        public MapCodec<ExprIota> codec() {
+            return data;
         }
 
         @Override
-        public Component display(Tag tag) {
-            return Component.literal(deserialise(tag).toString()).withStyle(ChatFormatting.GREEN);
+        public StreamCodec<RegistryFriendlyByteBuf, ExprIota> streamCodec() {
+            return ByteBufCodecs.fromCodecWithRegistries(data.codec());
         }
 
         @Override
         public int color() {
-            return 0xff_00ff00;
+            return 0xff00ff00;
         }
     };
 

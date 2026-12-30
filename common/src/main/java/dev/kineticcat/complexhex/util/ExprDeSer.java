@@ -1,6 +1,7 @@
 package dev.kineticcat.complexhex.util;
 
-import dev.kineticcat.complexhex.Complexhex;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import dev.kineticcat.complexhex.api.util.*;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -11,6 +12,7 @@ import java.util.Map;
 import java.util.function.*;
 
 public class ExprDeSer {
+    private static final Logger LOGGER = LogManager.getLogger("complexhex");
     private static final String ARGS_TAG = "Args";
     private static final String TYPE_TAG = "Type";
     private static final Map<Class<?>, BiFunction<Expr, CompoundTag, CompoundTag>> SerialisationHandlers = new HashMap<>();
@@ -19,14 +21,14 @@ public class ExprDeSer {
         CompoundTag ctag = new CompoundTag();
         ctag.putString(TYPE_TAG, expr.getClass().getSimpleName());
         return SerialisationHandlers.getOrDefault(expr.getClass(), (ser, tag)-> {
-            Complexhex.LOGGER.info("oops, expression {} cant be serialised", expr);
+            LOGGER.info("oops, expression {} cant be serialised", expr);
             return tag;
         }).apply(expr, ctag);
     }
     public static Expr deserialise(CompoundTag ctag) {
-        String name = ctag.getString(TYPE_TAG);
+        String name = ctag.getStringOr(TYPE_TAG, "");
         return DeserialisationHandlers.getOrDefault(name, (tag) -> {
-            Complexhex.LOGGER.info("oops, tag {} cant be deserialised", tag);
+            LOGGER.info("oops, tag {} cant be deserialised", tag);
             return new Infinity();
         }).apply(ctag);
     }
@@ -110,11 +112,11 @@ public class ExprDeSer {
 
 
         Function<UnaryOperator<Expr>, Function<CompoundTag, Expr>> DeserUnaryHandler = maker ->
-                ctag -> maker.apply(deserialise(ctag.getCompound(ARGS_TAG)));
+                ctag -> maker.apply(deserialise(ctag.getCompoundOrEmpty(ARGS_TAG)));
         Function<BinaryOperator<Expr>, Function<CompoundTag, Expr>> DeserBinaryHandler = maker ->
                 ctag -> {
-                    ListTag ltag = ctag.getList(ARGS_TAG, Tag.TAG_COMPOUND);
-                    return maker.apply(deserialise(ltag.getCompound(0)), deserialise(ltag.getCompound(1)));
+                    ListTag ltag = ctag.getListOrEmpty(ARGS_TAG);
+                    return maker.apply(deserialise(ltag.getCompoundOrEmpty(0)), deserialise(ltag.getCompoundOrEmpty(1)));
                 };
         Function<Supplier<Expr>, Function<CompoundTag, Expr>> DeserNoneryHandler = maker ->
                 ctag -> maker.get();
@@ -130,8 +132,8 @@ public class ExprDeSer {
         DeserialisationHandlers.put(Log.class.getSimpleName(), DeserBinaryHandler.apply(Log::new));
         DeserialisationHandlers.put(Div.class.getSimpleName(), DeserBinaryHandler.apply(Div::new));
         DeserialisationHandlers.put(Mul.class.getSimpleName(), DeserBinaryHandler.apply(Mul::new));
-        DeserialisationHandlers.put(Value.class.getSimpleName(), ctag -> new Value(ctag.getDouble(ARGS_TAG)));
-        DeserialisationHandlers.put(Symbol.class.getSimpleName(), ctag -> new Symbol(ctag.getString(ARGS_TAG)));
+        DeserialisationHandlers.put(Value.class.getSimpleName(), ctag -> new Value(ctag.getDoubleOr(ARGS_TAG, 0)));
+        DeserialisationHandlers.put(Symbol.class.getSimpleName(), ctag -> new Symbol(ctag.getStringOr(ARGS_TAG, "")));
         DeserialisationHandlers.put(Infinity.class.getSimpleName(), DeserNoneryHandler.apply(Infinity::new));
 
         DeserialisationHandlers.put(ArcSin.class.getSimpleName(), DeserUnaryHandler.apply(ArcSin::new));
@@ -157,12 +159,12 @@ public class ExprDeSer {
         DeserialisationHandlers.put(Xor.class.getSimpleName(), DeserBinaryHandler.apply(Xor::new));
         DeserialisationHandlers.put(Not.class.getSimpleName(), DeserUnaryHandler.apply(Not::new));
         DeserialisationHandlers.put(Piecewise.class.getSimpleName(), ctag -> {
-            ListTag ltag = ctag.getList(ARGS_TAG, Tag.TAG_COMPOUND);
-            return new Piecewise(deserialise(ltag.getCompound(0)), deserialise(ltag.getCompound(1)), deserialise(ltag.getCompound(2)));
+            ListTag ltag = ctag.getListOrEmpty(ARGS_TAG);
+            return new Piecewise(deserialise(ltag.getCompoundOrEmpty(0)), deserialise(ltag.getCompoundOrEmpty(1)), deserialise(ltag.getCompoundOrEmpty(2)));
         });
         DeserialisationHandlers.put(Vector.class.getSimpleName(), ctag -> {
-            ListTag ltag = ctag.getList(ARGS_TAG, Tag.TAG_COMPOUND);
-            return new Vector(deserialise(ltag.getCompound(0)), deserialise(ltag.getCompound(1)), deserialise(ltag.getCompound(2)));
+            ListTag ltag = ctag.getListOrEmpty(ARGS_TAG);
+            return new Vector(deserialise(ltag.getCompoundOrEmpty(0)), deserialise(ltag.getCompoundOrEmpty(1)), deserialise(ltag.getCompoundOrEmpty(2)));
         });
     }
 }
